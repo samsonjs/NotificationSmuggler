@@ -1,5 +1,4 @@
-# SwiftPM CI on thetis (macOS host mode), on the Xcode pinned in .xcode-version
-# and on the other Xcode 27 releases thetis has. The package targets macOS as
+# Test on thetis with Xcode 27.0 and the newest installed stable Xcode 27. The package targets macOS as
 # well as iOS, so `swift test` runs straight on the host with no simulator.
 #
 # Forgejo is the primary repo and pushes to GitHub, which ignores .forgejo/.
@@ -22,7 +21,6 @@ on:
       - "Tests/**"
       - "Package.swift"
       - "Package.resolved"
-      - ".swift-version"
       - ".xcode-version"
       - ".forgejo/**"
   # No branch filter on pull requests: a stacked PR targets another PR's
@@ -33,7 +31,6 @@ on:
       - "Tests/**"
       - "Package.swift"
       - "Package.resolved"
-      - ".swift-version"
       - ".xcode-version"
       - ".forgejo/**"
 
@@ -60,18 +57,14 @@ jobs:
     runs-on: macos-arm64
     timeout-minutes: 20
     strategy:
-      # The pinned entry is the one that has to be green, and an empty
-      # xcode-version is what makes the xcode action read .xcode-version and
-      # check-toolchain check .swift-version with it.
+      # An empty input reads .xcode-version and follows stable 27.x releases.
       fail-fast: false
       matrix:
         include:
-          - xcode-name: pinned
+          - xcode-name: latest 27.x
             xcode: ""
           - xcode-name: "27.0"
             xcode: "27.0"
-          - xcode-name: "27.1"
-            xcode: "27.1"
     steps:
       - name: Check out
         uses: https://git.samhuri.net/sjs/actions/checkout@v1
